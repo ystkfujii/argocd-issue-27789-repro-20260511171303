@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: nginx-
+
+helmGlobals:
+  chartHome: ./charts
+
+helmCharts:
+  - name: deploy
+    releaseName: "nginx"
+
+configMapGenerator:
+  - name: config
+    files:
+      - config/myfile.xtx
+    options:
+      annotations:
+        argocd.argoproj.io/sync-options: Replace=true

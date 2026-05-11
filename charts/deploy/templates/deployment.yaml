@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment
+  annotations:
+    argocd.argoproj.io/sync-options: Replace=true
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: microservice
+          image: docker.io/library/nginx:latest
+          volumeMounts:
+            - name: config-volume
+              mountPath: /config/myfile.xtx
+              subPath: myfile.xtx
+      volumes:
+        - name: config-volume
+          configMap:
+            name: config
